@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8">
-<title>Sito di gabritech</title>
-<meta name="description" content="gabritech: CYD Deck, un macropad touch open source in Rust, e altri esperimenti.">
+<html lang="en"><head><meta charset="utf-8">
+<title>gabritech’s site</title>
+<meta name="description" content="gabritech: a young engineer into 3D printing, Linux and microcontrollers, and maker of CYD Deck, an open source touch macropad in Rust.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffb878'/%3E%3Crect x='6' y='8' width='20' height='16' rx='3' fill='%2317110f'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
@@ -181,7 +181,7 @@ const lang=v=>{en=v;document.documentElement.lang=en?'en':'it';for(const e of tr
 gl.href=en?gl.dataset.href:glIt;const b=$('lingua');b.textContent=en?'Italiano':'English';b.lang=en?'it':'en';b.setAttribute('aria-label',en?'Passa all’italiano':'Switch to English');
 document.querySelector('nav').setAttribute('aria-label',en?'Main':'Principale')};
 let saved;try{saved=localStorage.getItem('lingua')}catch{}
-lang(saved?saved==='en':!/^it/i.test(navigator.language));
+lang(saved!=='it');
 $('lingua').onclick=()=>{lang(!en);try{localStorage.setItem('lingua',en?'en':'it')}catch{}document.title=en?document.querySelector('.page:not([hidden])').dataset.ten:document.querySelector('.page:not([hidden])').dataset.t;tick()};
 const tick=()=>{const n=new Date(),t=n.toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'});$('t1').textContent=$('t2').textContent=t;$('d').textContent=n.toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'})};
 const pages=[...document.querySelectorAll('.page')];
