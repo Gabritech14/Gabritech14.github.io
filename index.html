@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Sito di gabritech</title>
+<meta name="description" content="gabritech: CYD Deck, un macropad touch open source in Rust, e altri esperimenti.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffb878'/%3E%3Crect x='6' y='8' width='20' height='16' rx='3' fill='%2317110f'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded&icon_names=ac_unit,build,code,desktop_windows,download,grid_view&display=block">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#18120e);--ink:light-dark(#2a1508,#f6e7dc);--soft:light-dark(#6b4a33,#c9b1a1);
+--field:light-dark(#ffb878,#4a2a10);--desk:light-dark(#f29a4e,#331b08);--btn:light-dark(#2a1508,#ffb878);--onbtn:light-dark(#fff,#2a1508);
+--link:light-dark(#8f4c00,#ffb878);--line:light-dark(#ecd6c5,#46352a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:clamp(38px,5.4vw,60px);line-height:1.04;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:700;letter-spacing:-.015em}
+h3{font-size:19px;line-height:1.3;font-weight:700}
+p{max-width:62ch}a{color:var(--link)}img{display:block;width:100%;height:auto;max-width:100%;object-fit:cover}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.i{font:24px/1 "Material Symbols Rounded";font-feature-settings:"liga";width:1em;height:1em;overflow:hidden;flex:none}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+.field{background:var(--field)}.field a:not(.b){color:inherit}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}nav b{margin-right:auto;font-size:20px}
+nav a{padding:10px 0;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
+.b{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:99px;background:var(--btn);color:var(--onbtn);font-weight:500;text-decoration:none}
+.row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:26px}
+/* hero */
+#top{position:relative;overflow:hidden}
+#top::after{content:"";position:absolute;inset:auto 0 0;height:25%;background:var(--desk)}
+#top>*{position:relative;z-index:1}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero p{margin-top:18px;font-size:19px}
+.deck{position:relative;container-type:inline-size;padding:9% 10% 13%;border-radius:22px 22px 14px 14px;background:linear-gradient(180deg,#fffdfb,#efe8e2 84%,#cfc4bb 84.4%,#ddd3cb);filter:drop-shadow(26px 30px 0 rgb(80 35 0/.22))}
+.deck::before{content:"";position:absolute;inset:0 0 16%;border-radius:22px 22px 0 0;box-shadow:inset 0 3px 0 #fff,inset -5px 0 0 #dcd2ca,inset 5px 0 0 #fff;pointer-events:none}
+.scr{position:relative;overflow:hidden;border-radius:6px;background:#17110f;color:#ffe3c8;padding:3.2cqw;box-shadow:0 0 0 3px #0b0807,0 0 0 6px #d8cec6}
+.bar{display:flex;justify-content:space-between;font-size:max(13px,2.6cqw);font-weight:500;margin-bottom:2.2cqw}.bar :first-child{color:#ffb878}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2cqw}
+.keys>*{min-height:17.5cqw;border:0;border-radius:3cqw;background:#2e2521;color:#ffe3c8;font:500 max(13px,2.5cqw)/1.15 Rubik,sans-serif;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;padding:1cqw;cursor:pointer;transition:background .15s,transform .15s}
+.field .keys a{color:#ffe3c8}
+.keys>a:hover,.keys>button:not([aria-pressed=true]):hover{background:#4a3a31}.keys>*:active{transform:scale(.95)}
+.keys .i{font-size:max(24px,6cqw);color:#ffb878}
+.keys [aria-pressed=true]{background:#ffb878;color:#2a1508}.keys [aria-pressed=true] .i{color:#2a1508}
+.keys .clk{grid-column:span 2;cursor:default}.clk b{font-size:9.5cqw;line-height:1;color:#ffb878;font-variant-numeric:tabular-nums}
+.sn{position:absolute;inset:0;pointer-events:none}.sn i{position:absolute;top:-8px;width:6px;height:6px;border-radius:9px;background:#fff;animation:f 6s linear infinite}
+@keyframes f{to{transform:translate(18px,75cqw)}}
+.bar1{padding:10px max(5vw,16px) 0}.bar1 nav{max-width:1240px;margin:auto}nav b a{padding:10px 0}nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}nav b a[aria-current]{text-decoration:none}
+#lingua{min-height:44px;padding:6px 16px;border:2px solid;border-radius:99px;background:none;color:inherit;font:500 15px Rubik,sans-serif;cursor:pointer}#lingua:hover{background:var(--btn);color:var(--onbtn)}
+.page[hidden]{display:none}.page .band.field:first-child{padding-top:clamp(28px,4vw,56px)}
+.term{background:#17110f;color:#ffe3c8;border-radius:18px;padding:clamp(20px,3vw,36px);box-shadow:0 0 0 8px #f4ece6,18px 22px 0 8px rgb(80 35 0/.22)}
+.term p{margin:0 0 18px;font:500 15px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.term dl{margin:0}.term dl div{display:grid;grid-template-columns:6.5em minmax(0,1fr);padding:10px 0;border-top:1px solid #46352a}.term dt{color:#ffb878}.term dd{color:inherit}
+.two.top{align-items:start}.field .time{border-color:var(--ink)}.field .time li,.field .time p{border-color:var(--ink);color:inherit}.field .time li::before{background:var(--ink);border-color:var(--field)}
+.end.band{padding-block:28px}.links{display:flex;flex-wrap:wrap;gap:0 24px;font-weight:500}.links a{padding:10px 0}
+/* progetto */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.two p{margin-top:16px}.two img{border-radius:18px;aspect-ratio:5/4}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.8fr) minmax(0,1fr);margin-top:clamp(36px,5vw,64px);align-items:stretch}
+.flow>div{padding:24px;border-radius:18px;background:var(--field)}
+.flow>ul{display:flex;flex-direction:column;justify-content:center;gap:22px;text-align:center;font-weight:500;padding:16px 10px}
+.flow li::after{content:"";display:block;height:12px;margin-top:6px;background:var(--link);clip-path:polygon(0 40%,calc(100% - 14px) 40%,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,calc(100% - 14px) 60%,0 60%)}
+.flow li+li::after{transform:scaleX(-1)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:clamp(36px,5vw,64px)}
+.feat p{color:var(--soft);margin-top:4px}
+/* montaggio */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:34px;counter-reset:s}
+.steps img{aspect-ratio:4/5;border-radius:14px;margin-bottom:14px}
+.steps p{font-size:16px;margin-top:4px}
+/* tempi */
+.time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:34px;border-top:4px solid var(--link)}
+.time li{padding:20px 20px 0 0;position:relative}.time li::before{content:"";position:absolute;top:-12px;width:20px;height:20px;border-radius:99px;background:var(--link);border:4px solid var(--bg)}
+.time b{font-size:26px;line-height:1.2;display:block}.time p{color:var(--soft)}
+.kit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;}
+.kit dl{margin:0;font-size:19px}.kit dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+dt{font-weight:700}dd{margin:0;color:var(--soft)}
+.end{background:var(--desk)}.end a:not(.b){color:inherit}
+.end p{margin-top:14px}footer{font-size:15px}
+@media(max-width:860px){.hero,.two,.kit{grid-template-columns:minmax(0,1fr)}.steps,.time,.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.time{border:0;gap:20px}.time li{border-top:4px solid var(--link)}.deck{max-width:600px}}
+@media(max-width:560px){nav{gap:0 16px;font-size:16px}nav b{width:auto}#lingua{order:1}nav b~a{order:2}nav::after{content:"";order:1;width:100%}.deck{padding:7% 6% 12%}.scr{padding:10px}.keys{gap:6px}.keys>*{min-height:66px;border-radius:10px}.feat,.flow{grid-template-columns:minmax(0,1fr)}.flow>ul{padding:18px 0}.time{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.keys>*{transition:none}.sn i{animation:none;top:var(--y)}}
+</style></head><body>
+<header class="field bar1"><nav aria-label="Principale"><b><a href="#chi-sono">gabritech</a></b><a href="#chi-sono" data-en="About me">Chi sono</a><a href="#cyd-deck">CYD Deck</a><a href="#github">GitHub</a><button type="button" id="lingua" lang="en" aria-label="Switch to English">English</button></nav></header>
+<main>
+
+<!-- ========== PAGINA: CHI SONO (si apre per prima, modifica i testi qui sotto) ========== -->
+<div class="page" id="chi-sono" data-t="Sito di gabritech" data-ten="gabritech’s site">
+<section class="band field" id="top">
+<div class="hero"><div>
+<h1 data-en="Hi, I’m gabritech">Ciao, sono gabritech</h1>
+<p data-en="I’m a young engineer into 3D printing, Linux, microcontrollers and more.">Sono un giovane ingegnere appassionato di stampa 3D, Linux, microcontrollori e non solo.</p>
+<div class="row"><a class="b" href="#cyd-deck" data-en="See the CYD Deck">Guarda il CYD Deck</a><a href="https://github.com/Gabritech14" data-en="Go to my GitHub">Vai al mio GitHub</a></div></div>
+<div class="deck"><div class="scr"><div class="bar"><span>gabritech</span><span id="t1"></span></div>
+<div class="keys">
+<a href="#cyd-deck"><span class="i" aria-hidden="true">grid_view</span><span data-en="The deck">Il deck</span></a>
+<a href="#montaggio"><span class="i" aria-hidden="true">build</span><span data-en="Build it">Montalo</span></a>
+<a href="#setup"><span class="i" aria-hidden="true">desktop_windows</span>Setup</a>
+<a href="#github"><span class="i" aria-hidden="true">code</span>GitHub</a>
+<a href="https://github.com/Gabritech14/cyd-deck/releases/latest"><span class="i" aria-hidden="true">download</span><span data-en="Download">Scarica</span></a>
+<button type="button" id="neve" aria-pressed="false"><span class="i" aria-hidden="true">ac_unit</span><span data-en="Snow">Neve</span></button>
+<div class="clk"><b id="t2"></b><span id="d"></span></div>
+</div><div class="sn" id="sn" aria-hidden="true"></div></div></div>
+</div>
+</section>
+<section class="band" id="setup"><div class="kit"><h2 data-en="My setup">Il mio setup</h2><dl>
+<div><dt data-en="Distro">Distro</dt><dd>CachyOS</dd></div>
+<div><dt data-en="Desktop">Desktop</dt><dd data-en="Hyprland, with the Caelestia shell">Hyprland, con la shell Caelestia</dd></div>
+<div><dt data-en="Computers">Computer</dt><dd data-en="ThinkPad P53 and Dell 15255">ThinkPad P53 e Dell 15255</dd></div>
+<div><dt data-en="3D printer">Stampante 3D</dt><dd>Bambu Lab A1 mini</dd></div>
+<div><dt data-en="Board">Scheda</dt><dd data-en="Freenove with an ESP32-S3, the one in the CYD Deck">Freenove con ESP32-S3, quella del CYD Deck</dd></div>
+<div><dt data-en="Code">Codice</dt><dd data-en="Rust, with help from Claude Code">Rust, con l’aiuto di Claude Code</dd></div></dl></div></section>
+<section class="band field"><div class="two"><img src="img/deck-front.jpg" alt="Il CYD Deck acceso, nel suo case bianco stampato in 3D" data-en="The CYD Deck switched on, in its white 3D-printed case"><div>
+<h2 data-en="My project: CYD Deck">Il mio progetto: CYD Deck</h2>
+<p data-en="I wanted a Stream Deck but didn’t want to pay for one, so I built my own: a board, a 3D-printed case and software in Rust. Now it’s open source.">Volevo uno Stream Deck ma non volevo pagarlo, così me lo sono costruito: scheda, case stampato in 3D e software in Rust. Adesso è open source.</p>
+<div class="row"><a class="b" href="#cyd-deck" data-en="See how it works">Scopri come funziona</a><a href="https://makerworld.com/it/models/3696002-cyd-deck-freenove-cyd-2-8-case" data-en="3D case on MakerWorld">Case 3D su MakerWorld</a></div></div></div></section>
+</div>
+
+<!-- ========== PAGINA: CYD DECK ========== -->
+<div class="page" id="cyd-deck" data-t="CYD Deck" data-ten="CYD Deck">
+<section class="band field"><div class="two"><div>
+<h1 data-en="CYD Deck, the touch macropad I use every day">CYD Deck, il macropad touch che uso ogni giorno</h1>
+<p data-en="It started from an ESP32 board that costs about 20 euros and has a 2.8-inch touchscreen. It became more than a grid of keys: pages switch by themselves when I open an app, and it also runs on battery over Wi-Fi.">È nato da una scheda ESP32 da una ventina di euro con uno schermo touch da 2,8 pollici. È diventato più di una griglia di tasti: le pagine cambiano da sole quando apro un’app, e funziona anche a batteria via Wi-Fi.</p>
+<div class="row"><a class="b" href="https://gabritech14.github.io/cyd-deck/" data-en="Install from the browser">Installa dal browser</a><a href="https://github.com/Gabritech14/cyd-deck" data-en="Read the code">Leggi il codice</a><a href="https://makerworld.com/it/models/3696002-cyd-deck-freenove-cyd-2-8-case" data-en="3D case on MakerWorld">Case 3D su MakerWorld</a></div></div>
+<img src="img/deck-front.jpg" alt="Il CYD Deck acceso, nel suo case bianco stampato in 3D" data-en="The CYD Deck switched on, in its white 3D-printed case"></div></section>
+<section class="band"><h2 data-en="How it works">Come funziona</h2>
+<div class="flow"><div><h3 data-en="The PC draws everything">Il PC disegna tutto</h3><p data-en="A Rust program for Linux prepares every screen. A visual editor lets you move and change the keys.">Un programma in Rust per Linux prepara ogni schermata. C’è un editor grafico per spostare e modificare i tasti.</p></div>
+<ul><li data-en="pixels">pixel</li><li data-en="touches">tocchi</li></ul>
+<div><h3 data-en="The board shows and listens">La scheda mostra e ascolta</h3><p data-en="The firmware, also in Rust, receives the pixels and sends back the touches. Changing a key never needs a reflash.">Il firmware, anche lui in Rust, riceve i pixel e rimanda i tocchi. Per cambiare un tasto non serve riflashare.</p></div></div>
+<ul class="feat">
+<li><h3 data-en="A volume for every app">Un volume per ogni app</h3><p data-en="A mixer with master volume, microphone and the track that’s playing.">Mixer con volume generale, microfono e brano in riproduzione.</p></li>
+<li><h3 data-en="Multi-step macros">Macro a più passi</h3><p data-en="One key opens apps, waits, closes windows and changes page.">Un tasto apre app, aspetta, chiude finestre e cambia pagina.</p></li>
+<li><h3 data-en="Over 4,000 icons">Oltre 4000 icone</h3><p data-en="Material Symbols, plus a Store with hundreds of ready-made actions.">Material Symbols, più uno Store con centinaia di azioni pronte.</p></li>
+<li><h3 data-en="Home and printer">Casa e stampante</h3><p data-en="It connects to Home Assistant and Bambu Lab printers.">Si collega a Home Assistant e alle stampanti Bambu Lab.</p></li>
+<li><h3 data-en="Italian and English">Italiano e inglese</h3><p data-en="The editor follows the system language. Colors and themes can be changed.">L’editor segue la lingua del sistema. Colori e temi si cambiano.</p></li>
+<li><h3 data-en="Plugins">Plugin</h3><p data-en="A text file is all it takes to add your own actions.">Un file di testo basta per aggiungere le proprie azioni.</p></li></ul>
+</section>
+<section class="band field" id="montaggio">
+<h2 data-en="Built in about half an hour, no soldering">Si monta in una mezz’oretta, senza saldare</h2>
+<ol class="steps">
+<li><img src="img/parts.jpg" alt="Scocca, piastra, viti e cacciavite" data-en="Shell, base plate, screws and screwdriver" loading="lazy"><h3 data-en="1. Print the two parts">1. Stampa i due pezzi</h3><p data-en="Shell and base plate, no supports. I printed mine in PLA.">Scocca e piastra, senza supporti. Io li ho fatti in PLA.</p></li>
+<li><img src="img/board-mounted.jpg" alt="La scheda avvitata nella scocca" data-en="The board screwed into the shell" loading="lazy"><h3 data-en="2. Screw in the board">2. Avvita la scheda</h3><p data-en="Install the firmware first, then four M3 screws are enough.">Prima installa il firmware, poi bastano quattro viti M3.</p></li>
+<li><img src="img/battery.jpg" alt="La batteria fissata alla piastra con due fascette" data-en="The battery held on the base plate by two zip ties" loading="lazy"><h3 data-en="3. Secure the battery">3. Fissa la batteria</h3><p data-en="Two zip ties hold it in place. Use a battery with a protection circuit.">Due fascette la tengono ferma. Usane una con circuito di protezione.</p></li>
+<li><img src="img/wiring.jpg" alt="La batteria collegata alla scheda" data-en="The battery connected to the board" loading="lazy"><h3 data-en="4. Connect and close">4. Collega e chiudi</h3><p data-en="Check the polarity, plug it in and close the base plate.">Controlla la polarità, infila la spina e chiudi la piastra.</p></li></ol>
+<div class="row"><a class="b" href="https://github.com/Gabritech14/cyd-deck/blob/main/guide/montaggio.md" data-href="https://github.com/Gabritech14/cyd-deck/blob/main/guide/assembly.md" data-en="Open the full guide">Apri la guida completa</a><a href="https://makerworld.com/it/models/3696002-cyd-deck-freenove-cyd-2-8-case" data-en="Get the case from MakerWorld">Scarica il case da MakerWorld</a></div>
+</section>
+
+</div>
+
+<!-- ========== PAGINA: GITHUB ========== -->
+<div class="page" id="github" data-t="GitHub di gabritech" data-ten="gabritech on GitHub">
+<section class="band field"><div class="two"><div>
+<h1 data-en="My code is on GitHub">Il mio codice è su GitHub</h1>
+<p data-en="All of CYD Deck is there: firmware, PC program and assembly guide, in Italian and English.">CYD Deck è tutto lì: firmware, programma per il PC e guida al montaggio, in italiano e in inglese.</p>
+<div class="row"><a class="b" href="https://github.com/Gabritech14" data-en="Open my profile">Apri il mio profilo</a><a href="https://github.com/Gabritech14/cyd-deck/releases/latest" data-en="Download the latest version">Scarica l’ultima versione</a></div></div>
+<div class="term"><p>git clone https://github.com/Gabritech14/cyd-deck.git</p><dl>
+<div><dt>firmware/</dt><dd data-en="the board’s software, in Rust">il software della scheda, in Rust</dd></div>
+<div><dt>host/</dt><dd data-en="the PC program and the editor">il programma per il PC e l’editor</dd></div>
+<div><dt>guide/</dt><dd data-en="assembly, step by step">il montaggio passo per passo</dd></div>
+<div><dt>docs/</dt><dd data-en="the browser installer">l’installazione dal browser</dd></div></dl></div></div></section>
+<section class="band"><div class="two top"><div><h2 data-en="Give me a hand">Dammi una mano</h2>
+<p data-en="Tried the deck, found a problem, or want it on Windows or macOS? Open an issue and tell me what you’d use it for.">Hai provato il deck, hai trovato un problema o lo vorresti su Windows o macOS? Apri una issue e raccontami per cosa lo useresti.</p>
+<div class="row"><a class="b" href="https://github.com/Gabritech14/cyd-deck/issues" data-en="Open an issue">Apri una issue</a></div></div>
+<div><h2 data-en="Among my forks: BroadTek">Tra i miei fork: BroadTek</h2><p><span data-en="A plugin that brings AirDrop and Handoff to Hackintoshes with Realtek and Intel Bluetooth. The original project is by ">Un plugin che porta AirDrop e Handoff sugli Hackintosh con Bluetooth Realtek e Intel. Il progetto originale è di </span><a href="https://github.com/FranciumOS-org/BroadTek">FranciumOS-org</a>.</p>
+<div class="row"><a href="https://github.com/Gabritech14/BroadTek" data-en="See my copy">Vedi la mia copia</a></div></div></div></section>
+<section class="band field"><h2 data-en="CYD Deck’s first nine days in public">CYD Deck, i primi nove giorni in pubblico</h2>
+<ol class="time">
+<li><b data-en="November 21">21 novembre</b><p data-en="The CYD Deck code goes public.">Il codice di CYD Deck diventa pubblico.</p></li>
+<li><b data-en="November 24">24 novembre</b><p data-en="The browser installer and the downloadable app arrive.">Arrivano l’installazione dal browser e l’app da scaricare.</p></li>
+<li><b data-en="November 27">27 novembre</b><p data-en="Assembly guide, case on MakerWorld and version 0.3.2.">Guida al montaggio, case su MakerWorld e versione 0.3.2.</p></li>
+<li><b data-en="November 29">29 novembre</b><p data-en="Experimental Christmas edition, with snow on the keys.">Edizione di Natale sperimentale, con la neve sui tasti.</p></li></ol></section>
+</div>
+
+</main>
+<div class="band end"><p class="links"><a href="https://github.com/Gabritech14">GitHub</a><a href="https://makerworld.com/it/models/3696002-cyd-deck-freenove-cyd-2-8-case">MakerWorld</a><a href="https://gabritech14.github.io/cyd-deck/" data-en="CYD Deck web flasher">Web flasher di CYD Deck</a></p><footer data-en="With love by gabritech. CYD Deck is an independent hobby project under the MIT license. Stream Deck is a trademark of Corsair/Elgato.">With love by gabritech. CYD Deck è un progetto amatoriale indipendente, con licenza MIT. Stream Deck è un marchio di Corsair/Elgato.</footer></div>
+<script>
+{const $=i=>document.getElementById(i);
+// Lingua: il testo italiano è nella pagina, quello inglese accanto, in data-en
+let en=false;const loc=()=>en?'en-GB':'it-IT',tr=[...document.querySelectorAll('[data-en]')],gl=document.querySelector('[data-href]'),glIt=gl.href;
+for(const e of tr)e.it=e.alt??e.textContent;
+const lang=v=>{en=v;document.documentElement.lang=en?'en':'it';for(const e of tr)e[e.tagName==='IMG'?'alt':'textContent']=en?e.dataset.en:e.it;
+gl.href=en?gl.dataset.href:glIt;const b=$('lingua');b.textContent=en?'Italiano':'English';b.lang=en?'it':'en';b.setAttribute('aria-label',en?'Passa all’italiano':'Switch to English');
+document.querySelector('nav').setAttribute('aria-label',en?'Main':'Principale')};
+let saved;try{saved=localStorage.getItem('lingua')}catch{}
+lang(saved?saved==='en':!/^it/i.test(navigator.language));
+$('lingua').onclick=()=>{lang(!en);try{localStorage.setItem('lingua',en?'en':'it')}catch{}document.title=en?document.querySelector('.page:not([hidden])').dataset.ten:document.querySelector('.page:not([hidden])').dataset.t;tick()};
+const tick=()=>{const n=new Date(),t=n.toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'});$('t1').textContent=$('t2').textContent=t;$('d').textContent=n.toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'})};
+const pages=[...document.querySelectorAll('.page')];
+const go=()=>{const el=$(location.hash.slice(1)||'chi-sono')||$('chi-sono'),cur=pages.find(p=>!p.hidden&&pages.some(q=>q.hidden)),pg=el.closest('.page')||cur||pages[0];
+pages.forEach(p=>p.hidden=p!==pg);document.title=en?pg.dataset.ten:pg.dataset.t;
+document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+pg.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+if(el===pg)scrollTo(0,0);else el.scrollIntoView()};
+addEventListener('hashchange',go);go();
+tick();setInterval(tick,5000);
+$('neve').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
+$('sn').innerHTML=on?Array.from({length:28},(_,k)=>`<i style="left:${k*37%100}%;--y:${k*53%100}%;animation-delay:-${k*.71%6}s;scale:${.5+k%4*.25}"></i>`).join(''):''};}
+</script></body></html>
