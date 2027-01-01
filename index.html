@@ -5,7 +5,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffb878'/%3E%3Crect x='6' y='8' width='20' height='16' rx='3' fill='%2317110f'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded&icon_names=ac_unit,build,code,desktop_windows,download,grid_view&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded&icon_names=ac_unit,bolt,build,chat,close,code,deployed_code,desktop_windows,download,grid_view,memory&display=block">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#18120e);--ink:light-dark(#2a1508,#f6e7dc);--soft:light-dark(#6b4a33,#c9b1a1);
@@ -27,6 +27,12 @@ nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}nav b{margin-right
 nav a{padding:10px 0;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
 .b{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:99px;background:var(--btn);color:var(--onbtn);font-weight:500;text-decoration:none}
 .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:26px}
+.apri{border:0;background:none;color:inherit;font:500 1em/1.55 Rubik,sans-serif;padding:10px 0;min-height:44px;cursor:pointer}.apri:hover{text-decoration:underline}.links .apri{text-decoration:underline}
+dialog{position:fixed;inset:0 0 0 auto;width:min(420px,100vw);max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+dialog[open]{animation:side .25s ease-out}@keyframes side{from{transform:translateX(100%)}}dialog::backdrop{background:rgb(23 17 15/.6)}html:has(dialog[open]){overflow:hidden}
+dialog .top{display:flex;justify-content:space-between;align-items:center;background:var(--field);padding:20px 24px}dialog h2{font-size:32px}dialog h3{padding:24px 24px 6px;color:var(--link);font-size:17px}
+#chiudi{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:99px;background:var(--btn);color:var(--onbtn);cursor:pointer}
+dialog li a{display:flex;gap:16px;align-items:center;padding:12px 24px;color:inherit;text-decoration:none}dialog li a:hover{background:var(--field)}dialog li .i{color:var(--link);font-size:28px}dialog li a:hover .i{color:inherit}dialog li b,dialog li b+span{display:block;line-height:1.35}dialog li b+span{color:var(--soft);font-size:15px}dialog li a:hover b+span{color:inherit}dialog ul:last-child{padding-bottom:28px}
 /* hero */
 #top{position:relative;overflow:hidden}
 #top::after{content:"";position:absolute;inset:auto 0 0;height:25%;background:var(--desk)}
@@ -38,7 +44,7 @@ nav a{padding:10px 0;text-decoration:none;font-weight:500}nav a:hover{text-decor
 .scr{position:relative;overflow:hidden;border-radius:6px;background:#17110f;color:#ffe3c8;padding:3.2cqw;box-shadow:0 0 0 3px #0b0807,0 0 0 6px #d8cec6}
 .bar{display:flex;justify-content:space-between;font-size:max(13px,2.6cqw);font-weight:500;margin-bottom:2.2cqw}.bar :first-child{color:#ffb878}
 .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2cqw}
-.keys>*{min-height:17.5cqw;border:0;border-radius:3cqw;background:#2e2521;color:#ffe3c8;font:500 max(13px,2.5cqw)/1.15 Rubik,sans-serif;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;padding:1cqw;cursor:pointer;transition:background .15s,transform .15s}
+.keys>*{text-align:center;min-height:17.5cqw;border:0;border-radius:3cqw;background:#2e2521;color:#ffe3c8;font:500 max(13px,2.5cqw)/1.15 Rubik,sans-serif;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;padding:1cqw;cursor:pointer;transition:background .15s,transform .15s}
 .field .keys a{color:#ffe3c8}
 .keys>a:hover,.keys>button:not([aria-pressed=true]):hover{background:#4a3a31}.keys>*:active{transform:scale(.95)}
 .keys .i{font-size:max(24px,6cqw);color:#ffb878}
@@ -87,10 +93,10 @@ dt{font-weight:700}dd{margin:0;color:var(--soft)}
 .end{background:var(--desk)}.end a:not(.b){color:inherit}
 .end p{margin-top:14px}footer{font-size:15px}
 @media(max-width:860px){.hero,.two,.kit,.pin{grid-template-columns:minmax(0,1fr)}.pin{gap:0;align-content:center}.say{padding-top:20px}.say h2{font-size:28px}.say p{margin-top:6px;font-size:16px}.stage{--h:min(100svh - 130px,164vw,900px)}.stage li{max-width:calc(var(--h)*.5625*.325 + 12px)}.steps,.time,.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.time{border:0;gap:20px}.time li{border-top:4px solid var(--link)}.deck{max-width:600px}}
-@media(max-width:560px){nav{gap:0 16px;font-size:16px}nav b{width:auto}#lingua{order:1}nav b~a{order:2}nav::after{content:"";order:1;width:100%}.deck{padding:7% 6% 12%}.scr{padding:10px}.keys{gap:6px}.keys>*{min-height:66px;border-radius:10px}.feat,.flow{grid-template-columns:minmax(0,1fr)}.flow>ul{padding:18px 0}.time{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.keys>*{transition:none}.sn i{animation:none;top:var(--y)}}
+@media(max-width:560px){nav{gap:0 14px;font-size:16px}nav b{width:auto}#lingua{order:1}nav b~a{order:2}nav::after{content:"";order:1;width:100%}.deck{padding:7% 6% 12%}.scr{padding:10px}.keys{gap:6px}.keys>*{min-height:66px;border-radius:10px}.feat,.flow{grid-template-columns:minmax(0,1fr)}.flow>ul{padding:18px 0}.time{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}.keys>*{transition:none}.sn i{animation:none;top:var(--y)}}
 </style></head><body>
-<header class="field bar1"><nav aria-label="Principale"><b><a href="#chi-sono">gabritech</a></b><a href="#chi-sono" data-en="About me">Chi sono</a><a href="#cyd-deck">CYD Deck</a><a href="#github">GitHub</a><button type="button" id="lingua" lang="en" aria-label="Switch to English">English</button></nav></header>
+<header class="field bar1"><nav aria-label="Principale"><b><a href="#chi-sono">gabritech</a></b><a href="#chi-sono" data-en="About me">Chi sono</a><a href="#cyd-deck">CYD Deck</a><a href="#github">GitHub</a><button type="button" class="apri" aria-haspopup="dialog" data-en="Contacts">Contatti</button><button type="button" id="lingua" lang="en" aria-label="Switch to English">English</button></nav></header>
 <main>
 
 <!-- ========== PAGINA: CHI SONO (si apre per prima, modifica i testi qui sotto) ========== -->
@@ -193,12 +199,32 @@ dt{font-weight:700}dd{margin:0;color:var(--soft)}
 </div>
 
 </main>
-<div class="band end"><p class="links"><a href="https://github.com/Gabritech14">GitHub</a><a href="https://makerworld.com/it/models/3696002-cyd-deck-freenove-cyd-2-8-case">MakerWorld</a><a href="https://gabritech14.github.io/cyd-deck/" data-en="CYD Deck web flasher">Web flasher di CYD Deck</a></p><footer data-en="With love by gabritech. CYD Deck is an independent hobby project under the MIT license. Stream Deck is a trademark of Corsair/Elgato.">With love by gabritech. CYD Deck è un progetto amatoriale indipendente, con licenza MIT. Stream Deck è un marchio di Corsair/Elgato.</footer></div>
+<div class="band end"><p class="links"><button type="button" class="apri" aria-haspopup="dialog" data-en="All my links and contacts">Tutti i miei link e contatti</button></p><footer data-en="With love by gabritech. CYD Deck is an independent hobby project under the MIT license. Stream Deck is a trademark of Corsair/Elgato.">With love by gabritech. CYD Deck è un progetto amatoriale indipendente, con licenza MIT. Stream Deck è un marchio di Corsair/Elgato.</footer></div>
+<!-- ========== PANNELLO CONTATTI ========== -->
+<dialog id="contatti" aria-labelledby="ct"><div class="in">
+<div class="top"><h2 id="ct" data-en="Contacts">Contatti</h2><button type="button" id="chiudi" aria-label="Chiudi" data-en="Close"><span class="i" aria-hidden="true">close</span></button></div>
+<h3 data-en="Where to find me">Dove trovarmi</h3>
+<ul>
+<li><a href="https://github.com/Gabritech14"><span class="i" aria-hidden="true">code</span><span><b data-en="GitHub">GitHub</b><span data-en="@Gabritech14">@Gabritech14</span></span></a></li>
+<li><a href="https://makerworld.com/en/@gabritech"><span class="i" aria-hidden="true">deployed_code</span><span><b data-en="MakerWorld">MakerWorld</b><span data-en="@gabritech, my 3D models">@gabritech, i miei modelli 3D</span></span></a></li>
+</ul>
+<h3 data-en="CYD Deck">CYD Deck</h3>
+<ul>
+<li><a href="https://github.com/Gabritech14/cyd-deck"><span class="i" aria-hidden="true">memory</span><span><b data-en="Code and guide">Codice e guida</b><span data-en="The GitHub repository">Il repository su GitHub</span></span></a></li>
+<li><a href="https://makerworld.com/it/models/3696002-cyd-deck-freenove-cyd-2-8-case"><span class="i" aria-hidden="true">deployed_code</span><span><b data-en="Printable case">Case da stampare</b><span data-en="The model on MakerWorld">Il modello su MakerWorld</span></span></a></li>
+<li><a href="https://gabritech14.github.io/cyd-deck/"><span class="i" aria-hidden="true">bolt</span><span><b data-en="Web flasher">Web flasher</b><span data-en="Install the firmware from the browser">Installa il firmware dal browser</span></span></a></li>
+<li><a href="https://github.com/Gabritech14/cyd-deck/releases/latest"><span class="i" aria-hidden="true">download</span><span><b data-en="PC program">Programma per il PC</b><span data-en="Latest version for Linux">Ultima versione per Linux</span></span></a></li>
+</ul>
+<h3 data-en="Write to me">Scrivimi</h3>
+<ul>
+<li><a href="https://github.com/Gabritech14/cyd-deck/issues"><span class="i" aria-hidden="true">chat</span><span><b data-en="Questions and problems">Domande e problemi</b><span data-en="Open an issue on GitHub">Apri una issue su GitHub</span></span></a></li>
+</ul>
+</div></dialog>
 <script>
 {const $=i=>document.getElementById(i);
 // Lingua: il testo italiano è nella pagina, quello inglese accanto, in data-en
 let en=false;const loc=()=>en?'en-GB':'it-IT',tr=[...document.querySelectorAll('[data-en]')],gl=document.querySelector('[data-href]'),glIt=gl.href;
-const at=e=>({IMG:'alt',CANVAS:'ariaLabel'})[e.tagName]||'textContent';for(const e of tr)e.it=e[at(e)];
+const at=e=>({IMG:'alt',CANVAS:'ariaLabel'})[e.tagName]||(e.id==='chiudi'?'ariaLabel':'textContent');for(const e of tr)e.it=e[at(e)];
 const lang=v=>{en=v;document.documentElement.lang=en?'en':'it';for(const e of tr)e[at(e)]=en?e.dataset.en:e.it;
 gl.href=en?gl.dataset.href:glIt;const b=$('lingua');b.textContent=en?'Italiano':'English';b.lang=en?'it':'en';b.setAttribute('aria-label',en?'Passa all’italiano':'Switch to English');
 document.querySelector('nav').setAttribute('aria-label',en?'Main':'Principale')};
@@ -213,6 +239,8 @@ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+pg.id?a.setAttribute(
 if(el===pg)scrollTo(0,0);else el.scrollIntoView()};
 addEventListener('hashchange',go);go();
 // Vista esplosa: lo scorrimento sceglie il fotogramma, poi compaiono le etichette
+const dl=$('contatti');for(const e of document.querySelectorAll('.apri'))e.onclick=()=>dl.showModal();
+$('chiudi').onclick=()=>dl.close();dl.onclick=e=>{if(e.target===dl)dl.close()};
 const box=$('dentro'),cv=$('esplosa'),N=59;
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 const cx=cv.getContext('2d'),fr=[],tags=[[...box.querySelectorAll('li')],[...box.querySelectorAll('g')]];let pos=0,last=-1,raf=0;
