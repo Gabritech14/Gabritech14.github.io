@@ -5,7 +5,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffb878'/%3E%3Crect x='6' y='8' width='20' height='16' rx='3' fill='%2317110f'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded&icon_names=ac_unit,bolt,build,chat,close,code,deployed_code,desktop_windows,download,grid_view,memory&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded&icon_names=ac_unit,bolt,build,chat,close,code,content_copy,deployed_code,desktop_windows,download,grid_view,memory&display=block">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#18120e);--ink:light-dark(#2a1508,#f6e7dc);--soft:light-dark(#6b4a33,#c9b1a1);
@@ -56,7 +56,7 @@ dialog li a{display:flex;gap:16px;align-items:center;padding:12px 24px;color:inh
 #lingua{min-height:44px;padding:6px 16px;border:2px solid;border-radius:99px;background:none;color:inherit;font:500 15px Rubik,sans-serif;cursor:pointer}#lingua:hover{background:var(--btn);color:var(--onbtn)}
 .page[hidden]{display:none}.page .band.field:first-child{padding-top:clamp(28px,4vw,56px)}
 .term{background:#17110f;color:#ffe3c8;border-radius:18px;padding:clamp(20px,3vw,36px);box-shadow:0 0 0 8px #f4ece6,18px 22px 0 8px rgb(80 35 0/.22)}
-.term p{margin:0 0 18px;font:500 15px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.term dl{margin:0}.term dl div{display:grid;grid-template-columns:6.5em minmax(0,1fr);padding:10px 0;border-top:1px solid #46352a}.term dt{color:#ffb878}.term dd{color:inherit}
+.cmd{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-bottom:18px}.cmd code{flex:1 1 220px;font:500 15px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}#copia{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:0;border-radius:99px;background:#ffb878;color:#2a1508;font:500 15px Rubik,sans-serif;cursor:pointer}#copia:hover{background:#ffd0a3}#copia .i{font-size:20px}#copia:focus-visible{outline-color:#ffe3c8}.term dl{margin:0}.term dl div{display:grid;grid-template-columns:6.5em minmax(0,1fr);padding:10px 0;border-top:1px solid #46352a}.term dt{color:#ffb878}.term dd{color:inherit}
 .two.top{align-items:start}.field .time{border-color:var(--ink)}.field .time li,.field .time p{border-color:var(--ink);color:inherit}.field .time li::before{background:var(--ink);border-color:var(--field)}
 .end.band{padding-block:28px}.links{display:flex;flex-wrap:wrap;gap:0 24px;font-weight:500}.links a{padding:10px 0}
 /* progetto */
@@ -181,7 +181,7 @@ dt{font-weight:700}dd{margin:0;color:var(--soft)}
 <h1 data-en="My code is on GitHub">Il mio codice è su GitHub</h1>
 <p data-en="All of CYD Deck is there: firmware, PC program and assembly guide, in Italian and English.">CYD Deck è tutto lì: firmware, programma per il PC e guida al montaggio, in italiano e in inglese.</p>
 <div class="row"><a class="b" href="https://github.com/Gabritech14" data-en="Open my profile">Apri il mio profilo</a><a href="https://github.com/Gabritech14/cyd-deck/releases/latest" data-en="Download the latest version">Scarica l’ultima versione</a></div></div>
-<div class="term"><p>git clone https://github.com/Gabritech14/cyd-deck.git</p><dl>
+<div class="term"><div class="cmd"><code id="clone">git clone https://github.com/Gabritech14/cyd-deck.git</code><button type="button" id="copia"><span class="i" aria-hidden="true">content_copy</span><span id="copiaT" aria-live="polite" data-en="Copy">Copia</span></button></div><dl>
 <div><dt>firmware/</dt><dd data-en="the board’s software, in Rust">il software della scheda, in Rust</dd></div>
 <div><dt>host/</dt><dd data-en="the PC program and the editor">il programma per il PC e l’editor</dd></div>
 <div><dt>guide/</dt><dd data-en="assembly, step by step">il montaggio passo per passo</dd></div>
@@ -242,6 +242,8 @@ addEventListener('hashchange',go);go();
 // Vista esplosa: lo scorrimento sceglie il fotogramma, poi compaiono le etichette
 const dl=$('contatti');for(const e of document.querySelectorAll('.apri'))e.onclick=()=>dl.showModal();
 $('chiudi').onclick=()=>dl.close();dl.onclick=e=>{if(e.target===dl)dl.close()};
+let cpT;$('copia').onclick=async()=>{const t=$('copiaT');let ok=true;try{await navigator.clipboard.writeText($('clone').textContent)}catch{ok=false;getSelection().selectAllChildren($('clone'))}
+t.textContent=ok?(en?'Copied':'Copiato'):(en?'Selected':'Selezionato');clearTimeout(cpT);cpT=setTimeout(()=>t.textContent=en?'Copy':'Copia',2000)};
 const box=$('dentro'),cv=$('esplosa'),N=59;
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 const cx=cv.getContext('2d'),fr=[],tags=[[...box.querySelectorAll('li')],[...box.querySelectorAll('g')]];let pos=0,last=-1,raf=0;
