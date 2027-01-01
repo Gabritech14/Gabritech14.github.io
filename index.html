@@ -90,9 +90,11 @@ dialog li a{display:flex;gap:16px;align-items:center;padding:12px 24px;color:inh
 .kit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;}
 .kit dl{margin:0;font-size:19px}.kit dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
 dt{font-weight:700}dd{margin:0;color:var(--soft)}
+@media(max-width:560px){.kit dl div{grid-template-columns:minmax(0,1fr);gap:2px}.kit dt{color:var(--link);font-size:16px}}
+.kit dd b{color:var(--ink);font-weight:500}.kit dd p{font-size:16px;margin-top:4px}.kit h2+p{margin-top:12px;color:var(--soft)}
 .end{background:var(--desk)}.end a:not(.b){color:inherit}
 .end p{margin-top:14px}footer{font-size:15px}
-@media(max-width:860px){.hero,.two,.kit,.pin{grid-template-columns:minmax(0,1fr)}.pin{gap:0;align-content:center}.say{padding-top:20px}.say h2{font-size:28px}.say p{margin-top:6px;font-size:16px}.stage{--h:min(100svh - 130px,164vw,900px)}.stage li{max-width:calc(var(--h)*.5625*.325 + 12px)}.steps,.time,.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.time{border:0;gap:20px}.time li{border-top:4px solid var(--link)}.deck{max-width:600px}}
+@media(max-width:860px){.hero,.two,.kit,.pin{grid-template-columns:minmax(0,1fr)}.pin{gap:0;align-content:center}.say{padding-top:20px}.say h2{font-size:28px}.say p{margin-top:6px;font-size:16px}.stage{--h:min(100svh - 130px,164vw,900px)}.stage li{max-width:calc(var(--h)*.5625*.325 + 2px)}.steps,.time,.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.time{border:0;gap:20px}.time li{border-top:4px solid var(--link)}.deck{max-width:600px}}
 @media(max-width:560px){nav{gap:0 14px;font-size:16px}nav b{width:auto}#lingua{order:1}nav b~a,nav .apri{order:2}nav::after{content:"";order:1;width:100%}.deck{padding:7% 6% 12%}.scr{padding:10px}.keys{gap:6px}.keys>*{min-height:66px;border-radius:10px}.feat,.flow{grid-template-columns:minmax(0,1fr)}.flow>ul{padding:18px 0}.time{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:350px){nav{gap:0 10px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}.keys>*{transition:none}.sn i{animation:none;top:var(--y)}}
@@ -119,13 +121,15 @@ dt{font-weight:700}dd{margin:0;color:var(--soft)}
 </div><div class="sn" id="sn" aria-hidden="true"></div></div></div>
 </div>
 </section>
-<section class="band" id="setup"><div class="kit"><h2 data-en="My setup">Il mio setup</h2><dl>
-<div><dt data-en="Distro">Distro</dt><dd>CachyOS</dd></div>
-<div><dt data-en="Desktop">Desktop</dt><dd data-en="Hyprland, with the Caelestia shell">Hyprland, con la shell Caelestia</dd></div>
-<div><dt data-en="Computers">Computer</dt><dd data-en="ThinkPad P53 and Dell 15255">ThinkPad P53 e Dell 15255</dd></div>
-<div><dt data-en="3D printer">Stampante 3D</dt><dd>Bambu Lab A1 mini</dd></div>
-<div><dt data-en="Board">Scheda</dt><dd data-en="Freenove with an ESP32-S3, the one in the CYD Deck">Freenove con ESP32-S3, quella del CYD Deck</dd></div>
-<div><dt data-en="Code">Codice</dt><dd data-en="Rust, with help from Claude Code">Rust, con l’aiuto di Claude Code</dd></div></dl></div></section>
+<section class="band" id="setup"><div class="kit"><div><h2 data-en="My setup">Il mio setup</h2><p data-en="What I use, and what it’s for if you’re new to all this.">Cosa uso e a cosa serve, se parti da zero.</p></div><dl>
+<div><dt data-en="Distro">Distro</dt><dd><b data-en="CachyOS">CachyOS</b><p data-en="A distro is a version of Linux, the free alternative to Windows. CachyOS is built on Arch Linux and tuned to be fast.">Una distro è una versione di Linux, il sistema operativo libero alternativo a Windows. CachyOS nasce da Arch Linux ed è messa a punto per essere veloce.</p></dd></div>
+<div><dt data-en="Desktop">Desktop</dt><dd><b data-en="Hyprland, with the Caelestia shell">Hyprland, con la shell Caelestia</b><p data-en="Hyprland arranges windows by itself, side by side, and you drive it mostly from the keyboard. Caelestia adds the bar, menus and colors.">Hyprland dispone le finestre da solo, una accanto all’altra, e si usa quasi tutto da tastiera. Caelestia aggiunge barra, menu e colori.</p></dd></div>
+<div><dt data-en="Laptop">Portatile</dt><dd><b data-en="ThinkPad P53">ThinkPad P53</b><p data-en="A 15.6-inch mobile workstation: a computer made for heavy work, such as 3D design.">Una workstation portatile da 15,6 pollici: un computer fatto per lavori pesanti, come il disegno 3D.</p></dd></div>
+<div><dt data-en="Laptop">Portatile</dt><dd><b data-en="Dell 15255">Dell 15255</b><p data-en="A 15.6-inch laptop for everyday use, with an AMD Ryzen processor.">Un portatile da 15,6 pollici per l’uso di tutti i giorni, con processore AMD Ryzen.</p></dd></div>
+<div><dt data-en="3D printer">Stampante 3D</dt><dd><b data-en="Bambu Lab A1 mini">Bambu Lab A1 mini</b><p data-en="It melts a plastic filament and builds objects one layer at a time, up to 18 cm per side. I printed the deck’s case on it.">Scioglie un filo di plastica e crea gli oggetti uno strato alla volta, fino a 18 cm per lato. Ci ho stampato il case del deck.</p></dd></div>
+<div><dt data-en="Board">Scheda</dt><dd><b data-en="Freenove with an ESP32-S3">Freenove con ESP32-S3</b><p data-en="A tiny computer on a single board, with Wi-Fi and a touchscreen. The ESP32-S3 is the chip that runs it: the heart of the CYD Deck.">Un piccolo computer su una sola scheda, con Wi-Fi e schermo touch. L’ESP32-S3 è il chip che la fa funzionare: è il cuore del CYD Deck.</p></dd></div>
+<div><dt data-en="Code">Codice</dt><dd><b data-en="Rust, with help from Claude Code">Rust, con l’aiuto di Claude Code</b><p data-en="Rust is a fast programming language designed to avoid many memory errors. Claude Code is an AI that helps write code.">Rust è un linguaggio di programmazione veloce, pensato per evitare molti errori di memoria. Claude Code è un’IA che aiuta a scrivere codice.</p></dd></div>
+</dl></div></section>
 <section class="band field"><div class="two"><img src="img/deck-front.jpg" alt="Il CYD Deck acceso, nel suo case bianco stampato in 3D" data-en="The CYD Deck switched on, in its white 3D-printed case"><div>
 <h2 data-en="My project: CYD Deck">Il mio progetto: CYD Deck</h2>
 <p data-en="I wanted a Stream Deck but didn’t want to pay for one, so I built my own: a board, a 3D-printed case and software in Rust. Now it’s open source.">Volevo uno Stream Deck ma non volevo pagarlo, così me lo sono costruito: scheda, case stampato in 3D e software in Rust. Adesso è open source.</p>
@@ -172,6 +176,15 @@ dt{font-weight:700}dd{margin:0;color:var(--soft)}
 <li><img src="img/wiring.jpg" alt="La batteria collegata alla scheda" data-en="The battery connected to the board" loading="lazy"><h3 data-en="4. Connect and close">4. Collega e chiudi</h3><p data-en="Check the polarity, plug it in and close the base plate.">Controlla la polarità, infila la spina e chiudi la piastra.</p></li></ol>
 <div class="row"><a class="b" href="https://github.com/Gabritech14/cyd-deck/blob/main/guide/montaggio.md" data-href="https://github.com/Gabritech14/cyd-deck/blob/main/guide/assembly.md" data-en="Open the full guide">Apri la guida completa</a><a href="https://makerworld.com/it/models/3696002-cyd-deck-freenove-cyd-2-8-case" data-en="Get the case from MakerWorld">Scarica il case da MakerWorld</a></div>
 </section>
+<section class="band" id="parole"><h2 data-en="In plain words">In parole semplici</h2>
+<ul class="feat">
+<li><h3 data-en="Macropad">Macropad</h3><p data-en="A small keyboard of shortcuts: each key does one action, like opening an app or muting the sound.">Una piccola tastiera di scorciatoie: ogni tasto fa un’azione, come aprire un’app o togliere l’audio.</p></li>
+<li><h3 data-en="Microcontroller">Microcontrollore</h3><p data-en="A tiny computer on a single chip, made to run one object. Here it runs the screen and the touch.">Un computer minuscolo in un solo chip, fatto per comandare un oggetto. Qui comanda schermo e touch.</p></li>
+<li><h3 data-en="Firmware">Firmware</h3><p data-en="The program that lives inside the board and starts as soon as you turn it on.">Il programma che vive dentro la scheda e parte appena la accendi.</p></li>
+<li><h3 data-en="Flashing">Flashare</h3><p data-en="Copying the firmware onto the board. With the web flasher, a USB cable, Chrome or Edge and one click are enough.">Copiare il firmware sulla scheda. Con il web flasher bastano un cavo USB, Chrome o Edge e un clic.</p></li>
+<li><h3 data-en="18650 battery">Batteria 18650</h3><p data-en="A rechargeable lithium cell, a bit bigger than an AA. Pick one with a protection circuit.">Una pila ricaricabile al litio, un po’ più grande di una stilo. Va scelta con il circuito di protezione.</p></li>
+<li><h3 data-en="Open source">Open source</h3><p data-en="The code is public: you can read it, use it and change it for free.">Il codice è pubblico: puoi leggerlo, usarlo e modificarlo gratis.</p></li></ul></section>
+
 
 </div>
 
